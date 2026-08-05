@@ -1,4 +1,4 @@
-const CACHE = "spanish-vocab-v1";
+const CACHE = "spanish-vocab-v2";
 const ASSETS = [
   "./",
   "./index.html",
