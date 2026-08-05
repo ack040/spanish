@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1d3557">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Spanish Vocab">
+  <title>Spanish Vocab A1–C1</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Registration / landing screen -->
+  <main id="screen-register" class="screen active">
+    <header class="hero">
+      <div class="flag"><span></span><span></span><span></span></div>
+      <h1>Spanish Vocab</h1>
+      <p class="subtitle" id="reg-title">Welcome!</p>
+    </header>
+
+    <section class="register-form">
+      <button class="btn btn-ghost" id="btn-show-users" style="display:none">👥 Registered users</button>
+      <div class="user-list gone" id="user-list"></div>
+
+      <label class="reg-label" for="reg-name">Your name</label>
+      <input id="reg-name" class="reg-input" type="text" autocomplete="off"
+             autocapitalize="words" maxlength="24" placeholder="e.g. Anna" />
+
+      <p class="reg-label">How do you want to study?</p>
+      <div class="level-choices" id="level-choices"></div>
+
+      <button class="btn btn-primary btn-register" id="btn-register" disabled>Start learning</button>
+      <button class="btn btn-ghost" id="btn-skip-test" style="display:none">Skip test — start balanced</button>
+      <button class="btn btn-ghost" id="btn-register-cancel" style="display:none">Cancel</button>
+    </section>
+  </main>
+
+  <!-- Home screen -->
+  <main id="screen-home" class="screen">
+    <header class="home-topbar">
+      <div class="profile-chip">
+        <span class="profile-avatar">👤</span>
+        <span class="profile-text">
+          <span class="profile-name" id="profile-name"></span>
+          <span class="profile-level" id="profile-level"></span>
+        </span>
+      </div>
+      <button class="btn-change" id="btn-change-profile">Change</button>
+    </header>
+
+    <div class="home-title"><h1>Spanish Vocab</h1><p class="subtitle">10 questions per round</p></div>
+    <p class="mix-line gone" id="mix-line"></p>
+
+    <section class="mode-buttons">
+      <button class="btn btn-primary" data-mode="es-en">
+        <span class="btn-title">Español → English</span>
+        <span class="btn-sub">Recognise Spanish words</span>
+      </button>
+      <button class="btn btn-primary" data-mode="en-es">
+        <span class="btn-title">English → Español</span>
+        <span class="btn-sub">Recall the Spanish word</span>
+      </button>
+      <button class="btn btn-primary" data-mode="mixed">
+        <span class="btn-title">Mixed round</span>
+        <span class="btn-sub">Both directions, shuffled</span>
+      </button>
+      <button class="btn btn-primary" data-mode="es-es">
+        <span class="btn-title">Español → Español</span>
+        <span class="btn-sub">Read a Spanish definition, pick the word</span>
+      </button>
+      <button class="btn btn-primary btn-mistakes" id="btn-mistakes" data-mode="mistakes">
+        <span class="btn-title">🎯 Practice mistakes</span>
+        <span class="btn-sub" id="mistakes-sub"></span>
+      </button>
+    </section>
+
+    <section class="home-best" id="home-best"></section>
+
+    <button class="btn btn-ghost" id="btn-scores">📊 Progress</button>
+    <button class="btn btn-ghost" id="btn-options">⚙️ Options</button>
+
+    <section class="studio-credit">
+      <svg class="studio-logo" viewBox="0 0 974 390" role="img" aria-label="RockStonePebble Studios logo">
+        <ellipse cx="228" cy="192" rx="228" ry="184" fill="#242424"/>
+        <ellipse cx="592" cy="222" rx="163" ry="138" fill="#9b9b9b"/>
+        <ellipse cx="822" cy="268" rx="102" ry="88" fill="#c2a879"/>
+      </svg>
+      <p class="studio-name">RockStonePebble Studios</p>
+    </section>
+
+    <p class="word-count" id="word-count"></p>
+  </main>
+
+  <!-- Quiz screen -->
+  <main id="screen-quiz" class="screen">
+    <header class="quiz-header">
+      <button class="quit" id="btn-quit" aria-label="Quit round">✕</button>
+      <div class="progress-wrap">
+        <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+        <div class="progress-text"><span id="q-number"></span><span id="q-score"></span></div>
+      </div>
+    </header>
+
+    <section class="question-card">
+      <p class="direction-label" id="direction-label"></p>
+      <h2 class="prompt-word" id="prompt-word"></h2>
+    </section>
+
+    <section class="options" id="options"></section>
+
+    <button class="btn btn-dunno" id="btn-dunno">🤷 I don't know</button>
+    <button class="btn btn-reveal gone" id="btn-reveal">📖 Show all translations</button>
+    <p class="add-hint gone" id="add-hint">Tap ＋ next to any word to add it to your practice list.</p>
+
+    <button class="btn btn-primary btn-next hidden" id="btn-next">Next</button>
+  </main>
+
+  <!-- Result screen -->
+  <main id="screen-result" class="screen">
+    <section class="result-card">
+      <p class="result-emoji" id="result-emoji"></p>
+      <h2 id="result-title"></h2>
+      <p class="result-score"><span id="result-score"></span><span class="result-total" id="result-total">/10</span></p>
+      <p class="result-detail" id="result-detail"></p>
+    </section>
+
+    <section class="adapt-explain gone" id="adapt-explain">
+      <p class="adapt-title">📈 How your level adjusts</p>
+      <div id="adapt-explain-body"></div>
+    </section>
+
+    <section class="review" id="review"></section>
+
+    <div class="result-actions">
+      <button class="btn btn-primary" id="btn-again">Play again</button>
+      <button class="btn btn-ghost" id="btn-result-scores">📊 Progress</button>
+      <button class="btn btn-ghost" id="btn-result-home">Home</button>
+    </div>
+  </main>
+
+  <!-- Best scores screen -->
+  <main id="screen-scores" class="screen">
+    <header class="scores-header">
+      <button class="quit" id="btn-scores-back" aria-label="Back">←</button>
+      <h2>📊 Progress</h2>
+    </header>
+    <section id="progress-chart"></section>
+    <p class="progress-stats" id="progress-stats"></p>
+    <div class="scores-actions">
+      <button class="btn btn-ghost btn-danger" id="btn-clear-mistakes">Clear saved mistakes</button>
+      <button class="btn btn-ghost btn-danger" id="btn-clear-scores">Clear progress history</button>
+    </div>
+  </main>
+
+  <!-- Options screen -->
+  <main id="screen-options" class="screen">
+    <header class="scores-header">
+      <button class="quit" id="btn-options-back" aria-label="Back">←</button>
+      <h2>⚙️ Options</h2>
+    </header>
+
+    <a class="opt-coffee" id="btn-coffee" target="_blank" rel="noopener">☕ Buy the developer a coffee</a>
+
+    <label class="opt-row">
+      <span class="opt-row-text">
+        <span class="opt-row-title">Hide look-alike words</span>
+        <span class="opt-row-desc">Skip Spanish words spelled almost the same as their English meaning — e.g. <em>museo</em>, <em>argumento</em>, <em>organización</em> (<span id="opt-cognate-count">0</span> words). You can turn this back on any time; nothing is deleted.</span>
+      </span>
+      <input type="checkbox" id="opt-hide-cognates" class="opt-switch" aria-label="Hide look-alike words">
+    </label>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => navigator.serviceWorker.register("sw.js"));
+    }
+  </script>
+</body>
+</html>
