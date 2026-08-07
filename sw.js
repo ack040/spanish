@@ -1,5 +1,5 @@
-const CACHE = "spanish-vocab-v5";
-const APP_VERSION = "1.1.0";
+const CACHE = "spanish-vocab-v6";
+const APP_VERSION = "1.1.1";
 const ASSETS = [
   "./",
   "./index.html",
